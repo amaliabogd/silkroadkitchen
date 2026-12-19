@@ -4,27 +4,10 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { BOOKING_STORAGE_KEY } from '../../constants/availability';
+import { PREORDER_STORAGE_KEY, type Booking, type OrderItem, type PreOrder } from '../../constants/booking';
 import { CUSTOMER_PROFILE_KEY, isCustomerProfile } from '../../constants/profile';
 import { formatUZS, menuItems } from '../../constants/menu';
 import { seatingAreas } from '../../constants/seating';
-
-type OrderItem = { menuItemId: string; quantity: number; unitPriceUZS: number };
-type Booking = {
-  id: string;
-  date: string;
-  time: string;
-  guestCount: number;
-  customerId: string;
-  seatingAreaId: string;
-  tableId: string;
-  areaCostUZS: number;
-  confirmationNumber: string;
-  status: 'requested' | 'confirmed' | 'cancelled';
-  preOrderId?: string;
-};
-type PreOrder = { id: string; bookingId: string; items: OrderItem[]; totalUZS: number };
-
-const PREORDER_STORAGE_KEY = 'silk-road-kitchen.preorders';
 
 export default function ConfirmScreen() {
   const params = useLocalSearchParams<{ date: string; time: string; guestCount: string; areaId: string; tableId: string; order?: string }>();
