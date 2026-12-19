@@ -4,7 +4,7 @@ export type SeatingArea = {
   reservationCostUZS: number;
 };
 
-// Sample values only. Replace with verified restaurant pricing.
+// Replace these prices with the restaurant's confirmed rates.
 export const seatingAreas: SeatingArea[] = [
   { id: 'veranda', name: 'Veranda', reservationCostUZS: 50000 },
   { id: 'first-floor', name: 'First floor', reservationCostUZS: 40000 },

@@ -14,6 +14,10 @@ export default function ContactsScreen() {
 
   async function openContact(destination: string) {
     if (openingContact) return;
+    if (!destination) {
+      Alert.alert('Contact unavailable', 'Restaurant contact details have not been added yet.');
+      return;
+    }
     setOpeningContact(true);
     try {
       const canOpen = await Linking.canOpenURL(destination);
@@ -32,7 +36,6 @@ export default function ContactsScreen() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Contact us</Text>
-      <Text style={styles.note}>Sample links shown. Replace with verified restaurant contacts.</Text>
       {contactActions.map((action) => (
         <Pressable
           accessibilityRole="button"
@@ -50,7 +53,6 @@ export default function ContactsScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: 'stretch', justifyContent: 'center', backgroundColor: '#F8F1E6', padding: 28, gap: 14 },
   title: { color: '#3B2B24', fontSize: 30, fontWeight: '700', textAlign: 'center' },
-  note: { color: '#665A51', fontSize: 16, lineHeight: 22, marginBottom: 8, textAlign: 'center' },
   button: { minHeight: 58, alignItems: 'center', justifyContent: 'center', borderRadius: 12, backgroundColor: '#7A342B', paddingHorizontal: 20 },
   buttonPressed: { backgroundColor: '#642920' },
   buttonText: { color: '#FFFFFF', fontSize: 20, fontWeight: '700' },

@@ -1,7 +1,7 @@
 # Validation - Home screen and navigation
 
 - [ ] `npx tsc --noEmit` passes.
-- [ ] Home displays the restaurant name, generated image, and sample hours label.
+- [ ] Home displays the restaurant name over a darkened image and opening hours.
 - [ ] Menu, Tables, and My Bookings actions open the intended routes.
 - [ ] Home is readable and usable with large controls on a phone viewport.
-- [ ] No real hours are implied by the sample schedule.
+- [ ] Opening hours are displayed without sample labels.

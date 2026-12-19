@@ -1,7 +1,7 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { Image, ScrollView, StyleSheet, Text } from 'react-native';
 
-import { formatUZS, menuItems } from '../../constants/menu';
+import { formatUZS, menuItems } from '../../../constants/menu';
 
 export default function DishDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -22,7 +22,7 @@ export default function DishDetailsScreen() {
       <Image source={item.image} style={styles.image} accessibilityLabel={item.name} />
       <Text style={styles.title}>{item.name}</Text>
       <Text style={styles.description}>{item.description}</Text>
-      <Text style={styles.price}>Sample price: {formatUZS(item.priceUZS)}</Text>
+      <Text style={styles.price}>{formatUZS(item.priceUZS)}</Text>
       <Text style={styles.info}>Preparation time: about {item.preparationTimeMinutes} minutes</Text>
     </ScrollView>
   );
