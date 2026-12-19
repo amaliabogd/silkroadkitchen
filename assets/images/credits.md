@@ -1,5 +1,9 @@
 # Image credits
 
+- `area-veranda.jpg`: Felix Ngo, [Outdoor restaurant patio with tables and chairs](https://unsplash.com/photos/outdoor-restaurant-patio-with-tables-and-chairs-nBoC-o2Hxec), Unsplash License.
+- `area-first-floor.jpg`: Allen Y, [Modern restaurant interior with booth seating and plants](https://unsplash.com/photos/modern-restaurant-interior-with-booth-seating-and-plants-nJF3ADdWU78), Unsplash License.
+- `area-second-floor.jpg`: Mathias Reding, [Cozy rustic restaurant interior with large windows](https://unsplash.com/photos/cozy-rustic-restaurant-interior-with-large-windows-Q73XXHcIsa8), Unsplash License.
+- `area-basement.jpg`: Bruce Barrow, [People dining in a restaurant with wine racks](https://unsplash.com/photos/people-dining-in-a-restaurant-with-wine-racks-v26oSOYWf_E), Unsplash License.
 - `restaurant-interior.jpg`: Brett Wharton, [A view of a restaurant through an open door](https://unsplash.com/photos/a-view-of-a-restaurant-through-an-open-door-MLcQyXZxacg), Unsplash License. Illustrative image, not the restaurant's actual interior.
 - `menu-plov.jpg`: Otabek Xatipov, [A plate of food with meat, rice and tomatoes](https://unsplash.com/photos/a-plate-of-food-with-meat-rice-and-tomatoes-a85Px4ZCSK4), Unsplash License.
 - `menu-wedding-plov.jpg`: [Uzbek palov](https://commons.wikimedia.org/wiki/File:Uzbek_palov.jpg), CC0.
