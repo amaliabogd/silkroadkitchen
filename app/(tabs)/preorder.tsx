@@ -2,7 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { formatUZS, menuItems } from '../constants/menu';
+import { formatUZS, menuItems } from '../../constants/menu';
 
 export default function PreOrderScreen() {
   const params = useLocalSearchParams<{ date: string; time: string; guestCount: string; areaId: string; tableId: string }>();
@@ -17,14 +17,14 @@ export default function PreOrderScreen() {
     const order = withOrder ? menuItems
       .filter((item) => (quantities[item.id] ?? 0) > 0)
       .map((item) => ({ menuItemId: item.id, quantity: quantities[item.id], unitPriceUZS: item.priceUZS })) : [];
-    router.push({ pathname: '/confirm', params: { ...params, order: JSON.stringify(order) } });
+    router.push({ pathname: '/(tabs)/confirm', params: { ...params, order: JSON.stringify(order) } });
   }
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Stack.Screen options={{ title: 'Optional pre-order' }} />
       <Text style={styles.title}>Add dishes (optional)</Text>
-      <Text style={styles.note}>Sample menu and prices. Pre-orders are saved on this device and are not sent to the kitchen.</Text>
+      <Text style={styles.note}>Pre-orders are saved on this device and are not sent to the kitchen.</Text>
       {menuItems.map((item) => {
         const quantity = quantities[item.id] ?? 0;
         const disabled = item.isMainDish && !cutoffAvailable;
@@ -59,7 +59,7 @@ export default function PreOrderScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flexGrow: 1, backgroundColor: '#F8F1E6', padding: 20, paddingBottom: 32 },
+  container: { flexGrow: 1, backgroundColor: '#F8F1E6', paddingHorizontal: 20, paddingTop: 42, paddingBottom: 32 },
   title: { color: '#3B2B24', fontSize: 27, fontWeight: '700' },
   note: { color: '#665A51', fontSize: 15, lineHeight: 22, marginTop: 8, marginBottom: 14 },
   itemCard: { borderRadius: 14, backgroundColor: '#FFFDF9', padding: 12, marginBottom: 12 },

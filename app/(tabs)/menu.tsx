@@ -11,7 +11,6 @@ export default function MenuScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.title}>Our menu</Text>
-        <Text style={styles.note}>Sample menu and prices · confirm with the restaurant</Text>
         {categories.map((category) => (
           <View key={category}>
             <Text style={styles.category}>{category}</Text>
@@ -19,7 +18,7 @@ export default function MenuScreen() {
               <Pressable
                 accessibilityRole="button"
                 key={item.id}
-                onPress={() => router.push({ pathname: '/dish/[id]', params: { id: item.id } })}
+                onPress={() => router.push({ pathname: '/(tabs)/dish/[id]', params: { id: item.id } })}
                 style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
               >
                 <Image source={item.image} style={styles.image} accessibilityLabel={item.name} />
@@ -40,7 +39,6 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#F8F1E6' },
   content: { padding: 20, paddingBottom: 32 },
   title: { color: '#3B2B24', fontSize: 30, fontWeight: '700' },
-  note: { color: '#665A51', fontSize: 15, lineHeight: 21, marginTop: 6 },
   category: { color: '#7A342B', fontSize: 22, fontWeight: '700', marginTop: 24, marginBottom: 10 },
   card: { overflow: 'hidden', borderRadius: 14, backgroundColor: '#FFFDF9', marginBottom: 12 },
   cardPressed: { opacity: 0.85 },

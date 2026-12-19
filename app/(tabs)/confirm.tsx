@@ -3,10 +3,10 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { BOOKING_STORAGE_KEY } from '../constants/availability';
-import { CUSTOMER_PROFILE_KEY, isCustomerProfile } from '../constants/profile';
-import { formatUZS, menuItems } from '../constants/menu';
-import { seatingAreas } from '../constants/seating';
+import { BOOKING_STORAGE_KEY } from '../../constants/availability';
+import { CUSTOMER_PROFILE_KEY, isCustomerProfile } from '../../constants/profile';
+import { formatUZS, menuItems } from '../../constants/menu';
+import { seatingAreas } from '../../constants/seating';
 
 type OrderItem = { menuItemId: string; quantity: number; unitPriceUZS: number };
 type Booking = {
@@ -143,14 +143,14 @@ export default function ConfirmScreen() {
           <Text style={styles.row}>Guests: {params.guestCount}</Text>
           <Text style={styles.row}>Area: {area?.name ?? 'Unknown'}</Text>
           <Text style={styles.row}>Table: {table}</Text>
-          <Text style={styles.row}>Sample area cost: {formatUZS(area?.reservationCostUZS ?? 0)}</Text>
+          <Text style={styles.row}>Area cost: {formatUZS(area?.reservationCostUZS ?? 0)}</Text>
           <Text style={styles.section}>Pre-order</Text>
           {orderItems.length ? orderItems.map((item) => {
             const menuItem = menuItems.find((entry) => entry.id === item.menuItemId);
             return <Text key={item.menuItemId} style={styles.row}>{menuItem?.name ?? item.menuItemId} × {item.quantity} · {formatUZS(item.unitPriceUZS * item.quantity)}</Text>;
           }) : <Text style={styles.row}>No pre-order</Text>}
-          {orderItems.length ? <Text style={styles.total}>Order total: {formatUZS(orderTotal)} sample total</Text> : null}
-          <Text style={styles.message}>This booking and any pre-order are stored only on this device. The restaurant has not been notified. Prices shown are samples.</Text>
+          {orderItems.length ? <Text style={styles.total}>Order total: {formatUZS(orderTotal)}</Text> : null}
+          <Text style={styles.message}>This booking and any pre-order are stored only on this device. The restaurant has not been notified.</Text>
           {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
           <Pressable accessibilityRole="button" disabled={isSaving} onPress={() => void confirmBooking()} style={[styles.button, isSaving && styles.disabled]}>
             <Text style={styles.buttonText}>{isSaving ? 'Saving…' : 'Confirm booking'}</Text>
@@ -162,7 +162,7 @@ export default function ConfirmScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flexGrow: 1, justifyContent: 'center', backgroundColor: '#F8F1E6', padding: 24 },
+  container: { flexGrow: 1, justifyContent: 'center', backgroundColor: '#F8F1E6', paddingHorizontal: 24, paddingTop: 42, paddingBottom: 28 },
   confirmed: { alignItems: 'center' },
   title: { color: '#3B2B24', fontSize: 28, fontWeight: '700' },
   row: { color: '#3B2B24', fontSize: 18, lineHeight: 26, marginTop: 8 },

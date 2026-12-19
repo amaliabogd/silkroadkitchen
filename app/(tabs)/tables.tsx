@@ -3,8 +3,8 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { BOOKING_STORAGE_KEY, BOOKING_TIMES, mockTables, type SavedBookingForAvailability } from '../constants/availability';
-import { seatingAreas } from '../constants/seating';
+import { BOOKING_STORAGE_KEY, BOOKING_TIMES, mockTables, type SavedBookingForAvailability } from '../../constants/availability';
+import { seatingAreas } from '../../constants/seating';
 
 export default function TablesScreen() {
   const { areaId: rawAreaId } = useLocalSearchParams<{ areaId?: string }>();
@@ -55,7 +55,7 @@ export default function TablesScreen() {
         return;
       }
 
-      router.push({ pathname: '/preorder', params: { date, time: selectedTime, guestCount: String(guests), areaId: area.id, tableId: table.id } });
+      router.push({ pathname: '/(tabs)/preorder', params: { date, time: selectedTime, guestCount: String(guests), areaId: area.id, tableId: table.id } });
     } catch {
       setMessage('Could not check bookings saved on this device. Please try again.');
     } finally {
@@ -67,9 +67,9 @@ export default function TablesScreen() {
     <ScrollView contentContainerStyle={styles.container}>
       <Stack.Screen options={{ title: 'Book a table' }} />
       <Text style={styles.title}>Choose a time</Text>
-      <Text style={styles.note}>Availability uses sample tables and bookings saved on this device only. It is not live restaurant availability.</Text>
+      <Text style={styles.note}>Availability uses tables and bookings saved on this device. It is not live restaurant availability.</Text>
       {area ? <Text style={styles.area}>Area: {area.name}</Text> : (
-        <Pressable accessibilityRole="button" onPress={() => router.push('/areas')} style={styles.secondaryButton}>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/(tabs)/areas')} style={styles.secondaryButton}>
           <Text style={styles.secondaryText}>Choose an area</Text>
         </Pressable>
       )}
@@ -99,7 +99,7 @@ export default function TablesScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flexGrow: 1, backgroundColor: '#F8F1E6', padding: 24 },
+  container: { flexGrow: 1, backgroundColor: '#F8F1E6', paddingHorizontal: 24, paddingTop: 42, paddingBottom: 28 },
   title: { color: '#3B2B24', fontSize: 28, fontWeight: '700' },
   note: { color: '#665A51', fontSize: 15, lineHeight: 22, marginTop: 8 },
   area: { color: '#7A342B', fontSize: 18, fontWeight: '700', marginTop: 18 },
