@@ -1,5 +1,5 @@
 import { router, Stack } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import { ImageBackground, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { formatUZS } from '../../constants/menu';
 import { seatingAreas } from '../../constants/seating';
@@ -12,12 +12,16 @@ export default function SeatingAreasScreen() {
       {seatingAreas.map((area) => (
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel={`${area.name}, reservation cost ${formatUZS(area.reservationCostUZS)}`}
           key={area.id}
           onPress={() => router.push({ pathname: '/(tabs)/tables', params: { areaId: area.id } })}
           style={({ pressed }) => [styles.card, pressed && styles.pressed]}
         >
-          <Text style={styles.name}>{area.name}</Text>
-          <Text style={styles.price}>{formatUZS(area.reservationCostUZS)}</Text>
+          <ImageBackground source={area.image} style={styles.image} imageStyle={styles.imageCorners}>
+            <View style={styles.imageShade} />
+            <Text style={styles.name}>{area.name}</Text>
+          </ImageBackground>
+          <Text style={styles.price}>Reservation cost: {formatUZS(area.reservationCostUZS)}</Text>
         </Pressable>
       ))}
     </ScrollView>
@@ -27,8 +31,11 @@ export default function SeatingAreasScreen() {
 const styles = StyleSheet.create({
   container: { flexGrow: 1, justifyContent: 'center', backgroundColor: '#F8F1E6', paddingHorizontal: 24, paddingTop: 42, paddingBottom: 28 },
   title: { color: '#3B2B24', fontSize: 27, fontWeight: '700', marginBottom: 8 },
-  card: { borderRadius: 14, backgroundColor: '#FFFDF9', padding: 18, marginBottom: 12 },
+  card: { overflow: 'hidden', borderRadius: 14, backgroundColor: '#FFFDF9', marginBottom: 14 },
   pressed: { opacity: 0.8 },
-  name: { color: '#3B2B24', fontSize: 20, fontWeight: '700' },
-  price: { color: '#7A342B', fontSize: 17, marginTop: 6 },
+  image: { height: 150, justifyContent: 'center', paddingHorizontal: 18 },
+  imageCorners: { borderTopLeftRadius: 14, borderTopRightRadius: 14 },
+  imageShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(31, 22, 17, 0.38)' },
+  name: { color: '#FFFFFF', fontSize: 23, fontWeight: '700', textShadowColor: 'rgba(0, 0, 0, 0.35)', textShadowRadius: 5 },
+  price: { color: '#7A342B', fontSize: 16, fontWeight: '600', paddingHorizontal: 16, paddingVertical: 13 },
 });
