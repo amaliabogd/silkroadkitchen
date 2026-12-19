@@ -61,12 +61,13 @@ The class model is described in `docs/uml/class-diagram.jpg` and
 - [x] Show a confirmation number
 
 ## Phase 9 - My Bookings
-- [ ] List saved bookings with date, time, area, table, area cost and guest
+- [x] List confirmed bookings with date, time, area, table, area cost and guest
       count
-- [ ] Show any pre-order with its dishes, quantities and total
-- [ ] Let the guest edit booking details and pre-order items
-- [ ] Let the guest cancel a booking and remove it from the active list
-- [ ] Keep cancelled status in the saved booking record
+- [x] Show any pre-order with its dishes, quantities and total
+- [x] Let the guest edit booking date, time, guest count, seating area, table
+      and pre-order items
+- [x] Let the guest cancel a booking and remove it from the confirmed list
+- [x] Keep cancelled status in the saved booking record and release the table
 
 Later versions may send bookings to the restaurant, deliver pre-orders to the
 kitchen, provide shared live availability, accept payments, issue refunds or
